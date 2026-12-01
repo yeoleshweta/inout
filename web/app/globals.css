@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
+/* 1. Raw design tokens: the only place hex colours live */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ground: #F6F5F2;        /* page background, warm off-white */
+  --surface: #FFFFFF;       /* cards */
+  --border: #E4E2DC;        /* quiet lines */
+  --border-strong: #8C8F94; /* form fields, needs 3:1 contrast */
+  --ink: #1C1F23;           /* main text */
+  --ink-2: #5A5F66;         /* secondary text */
+  --primary: #22577A;       /* brand blue: buttons, links */
+  --primary-hover: #1B4763;
+  --primary-tint: #E8F0F6;  /* light blue backgrounds */
+  --accent: #B4562A;        /* one warm highlight */
+  --accent-tint: #FBEEE6;
+  --success: #1A6E46;
+  --warning: #8A5300;
+  --danger: #B42318;
 }
 
+/* 2. Turn each token into Tailwind classes: bg-primary, text-ink, border-border... */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-tint: var(--primary-tint);
+  --color-accent: var(--accent);
+  --color-accent-tint: var(--accent-tint);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* 3. Page defaults */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+/* 4. Respect people who turn off motion in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
