@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "@/lib/auth/actions";
 
@@ -5,6 +6,8 @@ const ring =
   "focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 export async function AccountMenu() {
+  await connection();
+
   const supabase = await createClient();
   const {
     data: { user },
