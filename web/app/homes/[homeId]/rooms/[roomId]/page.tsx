@@ -8,6 +8,7 @@ import { photos, rooms } from "@/lib/db/schema";
 import { getOwnedRoom, getSignedInUser } from "@/lib/homes/access";
 import { formatSealTime } from "@/lib/format";
 import { PhotoUploader } from "@/components/rooms/PhotoUploader";
+import { BeforeAfter } from "@/components/rooms/BeforeAfter";
 
 type Props = {
   params: Promise<{ homeId: string; roomId: string }>;
@@ -35,7 +36,8 @@ async function Room({ params, searchParams }: Props) {
   await connection();
   const { homeId, roomId } = await params;
   const { kind: kindParam } = await searchParams;
-  const kind = kindParam === "move_out" ? "move_out" : "move_in";
+  const view = kindParam === "move_out" ? "move_out" : kindParam === "compare" ? "compare" : "move_in";
+  const kind = view === "move_out" ? "move_out" : "move_in";
 
   const { supabase, user } = await getSignedInUser();
   if (!user) redirect("/signin");
@@ -74,6 +76,7 @@ async function Room({ params, searchParams }: Props) {
   const tabs = [
     { kind: "move_in", label: "Move-in" },
     { kind: "move_out", label: "Move-out" },
+    { kind: "compare", label: "Before & after" },
   ] as const;
   const kindWord = kind === "move_in" ? "move-in" : "move-out";
 
@@ -98,15 +101,15 @@ async function Room({ params, searchParams }: Props) {
       <h1 className="mt-1 text-3xl font-bold text-ink md:text-4xl">{room.name}</h1>
 
       <nav aria-label="Photo set" className="mt-5">
-        <ul className="flex gap-2 border-b border-border">
+        <ul className="flex gap-1 overflow-x-auto border-b border-border sm:gap-2">
           {tabs.map((t) => {
-            const current = t.kind === kind;
+            const current = t.kind === view;
             return (
               <li key={t.kind}>
                 <Link
                   href={`/homes/${home.id}/rooms/${room.id}?kind=${t.kind}`}
                   aria-current={current ? "page" : undefined}
-                  className={`-mb-px inline-flex min-h-11 items-center border-b-4 px-4 font-semibold ${ring} ${
+                  className={`-mb-px inline-flex min-h-11 items-center whitespace-nowrap border-b-4 px-3 font-semibold sm:px-4 ${ring} ${
                     current ? "border-primary text-ink" : "border-transparent text-ink-2 hover:text-ink"
                   }`}
                 >
@@ -118,6 +121,9 @@ async function Room({ params, searchParams }: Props) {
         </ul>
       </nav>
 
+      {view === "compare" ? (
+        <BeforeAfter homeId={home.id} roomId={room.id} roomName={room.name} />
+      ) : (
       <div className="mt-6 grid gap-4 md:gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <PhotoUploader homeId={home.id} roomId={room.id} roomName={room.name} kind={kind} />
 
@@ -180,6 +186,7 @@ async function Room({ params, searchParams }: Props) {
           </details>
         </section>
       </div>
+      )}
 
       <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-between">
         <Link
@@ -190,7 +197,7 @@ async function Room({ params, searchParams }: Props) {
         </Link>
         {nextRoom && (
           <Link
-            href={`/homes/${home.id}/rooms/${nextRoom.id}?kind=${kind}`}
+            href={`/homes/${home.id}/rooms/${nextRoom.id}?kind=${view}`}
             className={`inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-5 font-semibold text-white hover:bg-primary-hover ${ring}`}
           >
             Next room: {nextRoom.name} →

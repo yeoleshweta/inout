@@ -111,7 +111,10 @@ async function Dashboard({ params }: Props) {
         ? { href: `/homes/${home.id}/rooms/${nextRoom.id}?kind=${kind}`, label: `Photograph the ${nextRoom.name}` }
         : { href: "#rooms-title", label: "Review your rooms" };
 
+  const moveOut = day(home.moveOutDate);
+
   const nextSteps: string[] = [];
+  if (!moveOut && stage === "Move out") nextSteps.push("Add your move-out date.");
   if (!start || !end) nextSteps.push("Add your lease start and end dates.");
   if (home.depositAmountCents == null) nextSteps.push("Add the deposit amount you paid.");
   if (roomRows.length > 0 && roomRows.length < 3) nextSteps.push("Add any rooms you haven't listed yet.");
@@ -129,14 +132,27 @@ async function Dashboard({ params }: Props) {
           </div>
           <p className="mt-2 text-base text-ink-2">
             {lease} · {deposit}
+            {moveOut ? ` · Moving out ${moveOut}` : ""}
           </p>
+          <Link
+            href={`/homes/${home.id}/edit`}
+            className={`mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4 ${ring}`}
+          >
+            Edit home details
+          </Link>
 
           <StatusStrip
             items={[
               recordItem,
               photosItem,
               // TODO: replace with wording from the verified Pennsylvania rule file
-              { state: "info", label: "Deposit deadline", text: "Not started. It will show here after you add your move-out date." },
+              {
+                state: "info",
+                label: "Deposit deadline",
+                text: moveOut
+                  ? `You move out ${moveOut}. The due date will appear once our Pennsylvania rules are checked.`
+                  : "Not started. Add your move-out date to begin.",
+              },
             ]}
           />
 
@@ -162,9 +178,24 @@ async function Dashboard({ params }: Props) {
             )}
           </Panel>
           <Panel id="deadline-title" title="Deposit deadline">
-            <p className="font-semibold text-ink">Not started</p>
-            {/* TODO: explanation from the verified Pennsylvania rule file */}
-            <p>We will show the date here once you add your move-out date.</p>
+            {moveOut ? (
+              <>
+                <p className="font-semibold text-ink">Move-out date: {moveOut}</p>
+                {/* TODO: compute the due date from the verified Pennsylvania rule file */}
+                <p>The deadline calculation is coming next. We won&apos;t show a date until it is checked against Pennsylvania law.</p>
+              </>
+            ) : (
+              <>
+                <p className="font-semibold text-ink">Not started</p>
+                <p>
+                  Add your move-out date in{" "}
+                  <Link href={`/homes/${home.id}/edit`} className={`font-semibold text-primary underline ${ring}`}>
+                    home details
+                  </Link>
+                  .
+                </p>
+              </>
+            )}
           </Panel>
         </div>
 
