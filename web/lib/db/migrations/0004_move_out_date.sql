@@ -1,0 +1,1 @@
+ALTER TABLE "homes" ADD COLUMN "move_out_date" timestamp;
