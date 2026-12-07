@@ -32,6 +32,17 @@ export async function createHome(
     return { error: "Give your home a nickname, like \u201COak Street Apartment.\u201D" };
   }
 
+  const start = leaseStart ? new Date(leaseStart) : null;
+  const end = leaseEnd ? new Date(leaseEnd) : null;
+  if (start && end && end <= start) {
+    return { error: "The lease end date must be after the start date." };
+  }
+
+  const deposit = depositAmount ? Number(depositAmount) : null;
+  if (deposit !== null && (!Number.isFinite(deposit) || deposit < 0)) {
+    return { error: "Enter the deposit as a number, like 1500 or 1500.00." };
+  }
+
   await ensureUserRecord({ id: user.id, email: user.email });
 
   const [home] = await db
@@ -39,9 +50,9 @@ export async function createHome(
     .values({
       ownerId: user.id,
       nickname,
-      leaseStart: leaseStart ? new Date(leaseStart) : null,
-      leaseEnd: leaseEnd ? new Date(leaseEnd) : null,
-      depositAmountCents: depositAmount ? Math.round(parseFloat(depositAmount) * 100) : null,
+      leaseStart: start,
+      leaseEnd: end,
+      depositAmountCents: deposit !== null ? Math.round(deposit * 100) : null,
     })
     .returning();
 
