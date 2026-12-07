@@ -8,6 +8,20 @@
       "when": 1795729287230,
       "tag": "0000_overjoyed_peter_quill",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796611984579,
+      "tag": "0001_overrated_agent_brand",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796612005448,
+      "tag": "0002_storage_and_rls",
+      "breakpoints": true
     }
   ]
 }
