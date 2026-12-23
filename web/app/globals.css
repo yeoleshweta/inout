@@ -1,18 +1,21 @@
 @import "tailwindcss";
 
-/* 1. Raw design tokens: the only place hex colours live */
+/* 1. Raw design tokens ("Hearth" palette): the only place hex colours live */
 :root {
-  --ground: #F6F5F2;        /* page background, warm off-white */
-  --surface: #FFFFFF;       /* cards */
-  --border: #E4E2DC;        /* quiet lines */
-  --border-strong: #8C8F94; /* form fields, needs 3:1 contrast */
-  --ink: #1C1F23;           /* main text */
-  --ink-2: #5A5F66;         /* secondary text */
-  --primary: #22577A;       /* brand blue: buttons, links */
-  --primary-hover: #1B4763;
-  --primary-tint: #E8F0F6;  /* light blue backgrounds */
-  --accent: #B4562A;        /* one warm highlight */
-  --accent-tint: #FBEEE6;
+  --ground: #EFECEA;        /* page background, soft stone */
+  --surface: #FAF7F4;       /* cards, cream */
+  --border: #E0D8D2;        /* quiet lines */
+  --border-strong: #8C7A70; /* form fields, needs 3:1 contrast */
+  --ink: #3B2D25;           /* main text, espresso */
+  --ink-2: #66574F;         /* secondary text */
+  --primary: #3E2F26;       /* espresso: buttons, links */
+  --primary-hover: #291E18;
+  --primary-tint: #EDE4DD;  /* light clay backgrounds */
+  --accent: #80594A;        /* clay, dark enough for text */
+  --accent-tint: #F5E4DA;   /* blush */
+  --clay: #977766;          /* decorative blocks; large text only */
+  --sky: #C6C6C9;           /* dusk gradient, top */
+  --blush: #F4DCD0;         /* dusk gradient, bottom */
   --success: #1A6E46;
   --warning: #8A5300;
   --danger: #B42318;
@@ -31,16 +34,30 @@
   --color-primary-tint: var(--primary-tint);
   --color-accent: var(--accent);
   --color-accent-tint: var(--accent-tint);
+  --color-clay: var(--clay);
+  --color-sky: var(--sky);
+  --color-blush: var(--blush);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
   --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.75rem;
 }
 
 /* 3. Page defaults */
 body {
   background: var(--ground);
   color: var(--ink);
+}
+
+/* Page titles use the display serif; everything else stays in the sans for legibility */
+@layer base {
+  h1 {
+    font-family: var(--font-display);
+  }
 }
 
 /* 4. Respect people who turn off motion in their system settings */

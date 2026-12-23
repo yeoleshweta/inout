@@ -101,7 +101,7 @@ async function Room({ params, searchParams }: Props) {
       <h1 className="mt-1 text-3xl font-bold text-ink md:text-4xl">{room.name}</h1>
 
       <nav aria-label="Photo set" className="mt-5">
-        <ul className="flex gap-1 overflow-x-auto border-b border-border sm:gap-2">
+        <ul className="grid grid-cols-3 gap-1 border-b border-border sm:flex sm:gap-2">
           {tabs.map((t) => {
             const current = t.kind === view;
             return (
@@ -109,7 +109,7 @@ async function Room({ params, searchParams }: Props) {
                 <Link
                   href={`/homes/${home.id}/rooms/${room.id}?kind=${t.kind}`}
                   aria-current={current ? "page" : undefined}
-                  className={`-mb-px inline-flex min-h-11 items-center whitespace-nowrap border-b-4 px-3 font-semibold sm:px-4 ${ring} ${
+                  className={`-mb-px flex h-full min-h-11 items-center justify-center border-b-4 px-1 text-center font-semibold sm:px-4 ${ring} ${
                     current ? "border-primary text-ink" : "border-transparent text-ink-2 hover:text-ink"
                   }`}
                 >
@@ -174,7 +174,7 @@ async function Room({ params, searchParams }: Props) {
           )}
 
           <details className="mt-5 rounded-xl bg-ground p-4 text-sm text-ink-2">
-            <summary className={`cursor-pointer font-semibold text-ink ${ring}`}>What does “sealed” mean?</summary>
+            <summary className={`cursor-pointer py-3 font-semibold text-ink ${ring}`}>What does “sealed” mean?</summary>
             <p className="mt-2">
               When a photo reaches our server, we record the time our server received it and a fingerprint of the file
               (SHA-256). If the file is changed later, its fingerprint will not match.
