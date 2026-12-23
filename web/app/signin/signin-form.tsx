@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import Link from "next/link";
+import { PasswordInput } from "@/components/app/PasswordInput";
 import { signin, type SignInState } from "./actions";
 
 const initialState: SignInState = {};
@@ -53,13 +54,11 @@ export function SignInForm() {
         <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-ink">
           Password
         </label>
-        <input
+        <PasswordInput
           id="password"
           name="password"
-          type="password"
           autoComplete="current-password"
           required
-          className="min-h-11 w-full rounded-lg border border-border-strong bg-white px-3 py-2 text-ink placeholder:text-ink-2 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
         />
       </div>
 

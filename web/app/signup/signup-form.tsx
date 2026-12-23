@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import Link from "next/link";
+import { PasswordInput } from "@/components/app/PasswordInput";
 import { signup, type SignUpState } from "./actions";
 
 const initialState: SignUpState = {};
@@ -68,15 +69,13 @@ export function SignUpForm() {
         <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-ink">
           Password
         </label>
-        <input
+        <PasswordInput
           id="password"
           name="password"
-          type="password"
           autoComplete="new-password"
           required
           minLength={6}
           aria-describedby="password-hint"
-          className="min-h-11 w-full rounded-lg border border-border-strong bg-white px-3 py-2 text-ink placeholder:text-ink-2 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
         />
         <p id="password-hint" className="mt-1.5 text-xs text-ink-2">
           At least 6 characters.
