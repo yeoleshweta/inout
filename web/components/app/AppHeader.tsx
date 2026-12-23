@@ -11,10 +11,11 @@ export function AppHeader() {
     <header className="border-b border-border bg-surface">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3 md:px-6">
         <div className="flex items-center gap-6">
-          <Link href="/homes" className={`rounded-lg ${ring}`}>
+          <Link href="/homes" aria-label="InOut overview" className={`inline-flex min-h-11 items-center rounded-lg ${ring}`}>
             <Logo />
           </Link>
-          <nav aria-label="Main">
+          {/* On phones the logo already leads here, and this keeps the header on one row */}
+          <nav aria-label="Main" className="hidden sm:block">
             <ul className="flex gap-1">
               <li>
                 <Link
